@@ -2,87 +2,84 @@
 
 ## 1. In-memory data vs production system
 
-Right now the orders are stored in an in-memory array inside OrdersService. This is fine for a small demo, but not suitable for production.
+Right now the orders are stored in an in-memory array inside OrdersService. This is fine for a small demo but not good for real production use.
 
-In a real system with many users and large data, I would move this to a database like PostgreSQL or MySQL. I would also use an ORM like Prisma or TypeORM.
+In real system where many users and large data come, we should use a database like PostgreSQL or MySQL. Also we can use ORM like Prisma or TypeORM to handle data easily.
 
-I would also separate the code using a repository layer so the service does not directly depend on data storage.
+We should also separate logic using repository pattern so service is not directly depending on storage.
 
-This helps with:
-- handling large scale data
-- supporting multiple users at the same time
-- keeping data persistent even after server restart
+This helps in:
+- handling large data
+- multiple users at same time
+- data will not be lost after restart
 
 ---
 
 ## 2. API error handling
 
-Currently the API returns either an Order or `{ error: string }`. This works but is not a good practice.
+Right now API returns either Order or `{ error: string }`. It works but not best way.
 
-A better approach is to use proper HTTP status codes like:
+In real projects we should use proper HTTP status codes like:
 - 200 for success
-- 404 for not found
-- 400 for bad requests
+- 404 when not found
+- 400 for bad request
 
-NestJS already provides built-in exceptions like NotFoundException which make API responses more standard and easier for frontend handling.
+NestJS already have built-in exceptions like NotFoundException which makes things more clean and standard for frontend also.
 
 ---
 
 ## 3. Frontend structure improvement
 
-Right now fetch is directly used inside useEffect. This is fine for small apps but not scalable.
+Right now fetch is used directly inside useEffect. This is ok for small project but not good when app grows bigger.
 
-If the app grows, I would:
-- move API calls into a separate service file
-- use React Query (TanStack Query) for data fetching
-- create reusable hooks for API calls
-- manage caching and loading states properly
+If project becomes large, I will:
+- move API calls into separate service file
+- use React Query for better data handling
+- create custom hooks for reuse
 
-This keeps the frontend clean and easier to maintain.
+This makes code more clean and easy to manage.
 
 ---
 
 ## 4. Missing fields in domain model
 
-The current Order and Garment model is very basic. In real laundry systems, more fields are needed like:
+Current Order and Garment model is very basic. In real laundry system we need more fields.
 
+Like:
 - order status (active, completed, cancelled)
-- payment status (paid, unpaid)
-- price and billing details
-- pickup and delivery dates
-- quantity of garments
-- customer notes or special instructions
+- payment status
+- price details
+- pickup and delivery date
+- quantity of clothes
+- special notes from customer
 
-Without these, real business workflows cannot be properly handled.
+Without these, real business use cases will not work properly.
 
 ---
 
-## 5. Risks of AI-generated code
+## 5. Risks of AI generated code
 
-AI-generated code can be helpful but also risky if not reviewed properly.
+AI code is helpful but also risky sometimes.
 
-Some risks include:
+Problems can be:
 - missing edge cases
-- incorrect business logic
-- inconsistent code structure
+- wrong logic sometimes
 - security issues
+- not matching real project structure
 
-Before production, code should always be:
-- reviewed manually
-- tested properly
-- checked for edge cases
-- validated against requirements
+Before using in production, we should always:
+- review code properly
+- test it well
+- check all edge cases
 
 ---
 
 ## 6. Real-time updates approach
 
-To show real-time garment status updates, REST APIs are not enough.
+For real-time updates of garment status, normal REST API is not enough.
 
-We can use:
-- WebSockets (Socket.IO)
-- or Server-Sent Events (SSE)
+We can use WebSockets (Socket.io) or SSE.
 
-This allows the frontend to get updates instantly when a garment status changes.
+This helps frontend get updates instantly when status changes.
 
-The tradeoff is that real-time systems are more complex and require more server resources compared to normal REST APIs.
+But downside is it makes system more complex and needs more server resources compared to simple API.
